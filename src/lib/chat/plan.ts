@@ -46,6 +46,15 @@ function readHours(text: string): number | undefined {
   return hours >= 1 && hours <= MAX_HOURS ? hours : undefined;
 }
 
+/**
+ * Apakah durasi ini memang berasal dari obrolan: angkanya tertulis, atau tersirat dari
+ * jam selesai dan paket. Tanpa ini, "berdua" bisa terbaca model sebagai 2 jam.
+ */
+export function mentionsHours(text: string, hours: number): boolean {
+  const words = Object.keys(numberWords).filter((word) => numberWords[word] === hours);
+  return has(text, "sampai|sampe|hingga|until|till|begadang|semalaman|seharian") || new RegExp(`(^|[^\\d.:a-z])(${[hours, ...words].join("|")})\\s*(jam|hours?|hrs?|h|j)?(?![a-z\\d.:])`, "i").test(text);
+}
+
 function readTime(text: string, now: LocalNow): string | undefined {
   const match = text.match(/(?:^|[^a-z])(?:jam|pukul|pkl|at|from)\s*(\d{1,2})(?:[.:](\d{2}))?\s*(am|pm)?(?!\d)(?!\s*(?:jam|hours?|orang))/i);
   if (!match) return undefined;

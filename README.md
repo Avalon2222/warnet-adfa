@@ -81,7 +81,7 @@ Buka `http://localhost:3000`. Beberapa parameter berguna untuk demo:
 - `?jenis=ps5&durasi=5&jam=20:00#booking` langsung mengisi formulir booking.
 
 ```bash
-npm test          # 41 tes untuk mesin harga, booking, promo, dan tanya jawab
+npm test          # 42 tes untuk mesin harga, booking, promo, dan tanya jawab
 npm run typecheck
 npm run build
 ```

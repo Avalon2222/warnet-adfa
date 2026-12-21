@@ -86,9 +86,19 @@ test("jawaban model dengan nominal karangan ditolak", () => {
 });
 
 test("kartu biaya mode AI tetap dari mesin harga", () => {
-  const reply = model("Siap, ini perkiraannya.", { kind: "ps5", hours: 5, time: "21:00", players: 2, date: "2026-12-22" });
+  const reply = model("Siap, ini perkiraannya.", { kind: "ps5", hours: 5, time: "21:00", players: 2, date: "2026-12-22" }, user("ps5 berdua malam ini jam 9, 5 jam"));
   assert.equal(reply?.card?.total, "Rp75.000");
   assert.equal(reply?.section, "booking");
+});
+
+test("durasi tebakan model diganti pertanyaan balik", () => {
+  const plan = { kind: "ps5", hours: 2, time: "21:00", players: 2, date: "" };
+  const guessed = model("PS5 2 jam Rp34.000.", plan, user("berdua mau main ps5 malam ini dari jam 9"));
+  assert.equal(guessed?.card, undefined);
+  assert.match(guessed?.text ?? "", /berapa jam/);
+  assert.equal(model("Siap.", plan, user("ps5 dari jam 9 malam, dua jam"))?.card?.total, "Rp34.000");
+  assert.ok(model("Siap.", { ...plan, hours: 9 }, user("ps5 dari jam 9 sampai jam 6 pagi"))?.card);
+  assert.ok(model("Siap.", { ...plan, hours: 5 }, user("mau main ps5", "5"))?.card);
 });
 
 test("prompt cukup ringkas untuk kuota per menit", () => {

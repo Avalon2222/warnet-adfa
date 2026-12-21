@@ -3,7 +3,7 @@ import { estimate, MAX_HOURS } from "../pricing.ts";
 import type { LocalNow } from "../time.ts";
 import type { Lang } from "../types.ts";
 import { systemPrompt } from "./knowledge.ts";
-import { cleanPlan, isReady, planCard } from "./plan.ts";
+import { cleanPlan, isReady, mentionsHours, planCard } from "./plan.ts";
 import { localAnswer } from "./reply.ts";
 import type { Answer, Turn } from "./reply.ts";
 
@@ -72,6 +72,8 @@ export function readModelReply(content: string, turns: Turn[], lang: Lang, now: 
   if (!text) return null;
 
   const plan = cleanPlan(parsed.plan, now);
+  // Durasi tebakan tidak dijadikan kartu biaya. Jawaban lokal menanyakannya beserta pilihannya.
+  if (plan.hours && !mentionsHours(turns.map((turn) => turn.text).join("\n"), plan.hours)) return localAnswer(turns, lang, now);
   const card = isReady(plan) ? planCard(plan, lang) : undefined;
   const known = knownAmounts(systemPrompt(now), turns);
   for (const amount of amountsIn(card ? [card.total ?? "", ...card.lines].join(" ") : "")) known.add(amount);
