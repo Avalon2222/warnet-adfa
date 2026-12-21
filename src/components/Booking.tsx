@@ -64,6 +64,8 @@ export function Booking() {
         if (detail.kind) setKind(detail.kind);
         if (detail.hours) setHours(detail.hours);
         if (detail.time) setTime(detail.time);
+        if (detail.players) setPlayers(detail.players);
+        if (detail.date) setDate(detail.date);
       }),
     [],
   );

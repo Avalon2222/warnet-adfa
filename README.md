@@ -27,7 +27,8 @@ Semua gambar adalah ilustrasi vektor yang digambar sendiri dan diberi label "Ilu
 - **Promo yang tahu tanggal.** Promo yang sedang berlaku tampil paling depan, yang belum mulai diberi tanggal mulai, dan yang sudah lewat hilang dengan sendirinya.
 - **Arena.** Empat area (PC, PlayStation, VIP, cafe) dengan ilustrasi dan warna lampu masing-masing.
 - **Daftar game** PC dan PS5 dengan pencarian, serta **menu cafe** lengkap dengan harga.
-- **Tanya jawab.** Menjawab pertanyaan soal harga, jam buka, booking, menu, promo, dan game dari data yang sama dengan halaman. Bekerja tanpa kunci API; mode model bahasa bersifat opsional.
+- **Tanya jawab yang bisa berhitung.** Tulis "PS5 malam ini jam 9, 5 jam" dan asisten menampilkan kartu biaya dengan tombol yang langsung mengisi formulir booking. Bisa juga dari anggaran ("budget 50 ribu"), dan obrolan sebelumnya diingat. Bekerja tanpa kunci API; dengan `GROQ_API_KEY`, percakapannya ditangani model bahasa.
+- **Angka tidak pernah dari model.** Total selalu dihitung mesin harga, dan jawaban model yang menyebut nominal di luar data ditolak otomatis.
 - **Dua bahasa**, Indonesia dan Inggris. Tanpa pelacak, tanpa cookie pihak ketiga, font di-host sendiri.
 
 | Harga dan kalkulator | Booking |
@@ -80,7 +81,7 @@ Buka `http://localhost:3000`. Beberapa parameter berguna untuk demo:
 - `?jenis=ps5&durasi=5&jam=20:00#booking` langsung mengisi formulir booking.
 
 ```bash
-npm test          # 30 tes untuk mesin harga, booking, promo, dan tanya jawab
+npm test          # 41 tes untuk mesin harga, booking, promo, dan tanya jawab
 npm run typecheck
 npm run build
 ```
@@ -105,7 +106,7 @@ A demo website for a 24-hour gaming hall and cafe. "Warnet ADFA" is a sample nam
 
 The visual language comes from the room itself: circuit-trace LED lines, chamfered corners, white console pods, a violet PC arena, and a red sign. The header has a light switch that re-tints the whole page the way each zone is lit.
 
-Under the hood there is a package calculator that finds the cheapest mix of 1, 3 and 5 hour packages (and compares the flat overnight package), a booking form that follows the house booking terms and writes the WhatsApp message for you, date-aware promos, a searchable game list, the cafe menu, and a small Q&A assistant that answers from the same data files. One flag, `official` in `src/data/site.ts`, turns the demo into a real site once the business details are filled in.
+Under the hood there is a package calculator that finds the cheapest mix of 1, 3 and 5 hour packages (and compares the flat overnight package), a booking form that follows the house booking terms and writes the WhatsApp message for you, date-aware promos, a searchable game list, the cafe menu, and a chat assistant that turns "PS5 tonight at 9, 5 hours" into a price card and a pre-filled booking form. Totals always come from the pricing engine, never from the language model. One flag, `official` in `src/data/site.ts`, turns the demo into a real site once the business details are filled in.
 
 ## Lisensi
 

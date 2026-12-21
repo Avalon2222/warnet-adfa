@@ -1,10 +1,10 @@
 import type { BookingKind } from "./booking.ts";
 
-export type Prefill = { kind?: BookingKind; hours?: number; time?: string };
+export type Prefill = { kind?: BookingKind; hours?: number; time?: string; players?: number; date?: string };
 
 const EVENT = "warnet:prefill";
 
-/** Mengisi formulir booking dari bagian lain halaman, misalnya dari kalkulator harga. */
+/** Mengisi formulir booking dari bagian lain halaman, misalnya dari kalkulator harga atau tanya jawab. */
 export function prefillBooking(detail: Prefill) {
   window.dispatchEvent(new CustomEvent<Prefill>(EVENT, { detail }));
 }

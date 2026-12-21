@@ -32,7 +32,7 @@ function priceLine(device: DeviceId, lang: Lang): string {
   return `${deviceShort[device]}: 1 ${hour} ${rupiah(rate.packs[1], lang)}, 3 ${hour} ${rupiah(rate.packs[3], lang)}, 5 ${hour} ${rupiah(rate.packs[5], lang)}, Paket Begadang ${rupiah(rate.gadang, lang)}`;
 }
 
-function findGame(text: string): { title: string; where: string } | null {
+export function findGame(text: string): { title: string; where: string } | null {
   const strip = (value: string) => value.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
   const clean = ` ${strip(text)} `;
   const match = (title: string) => clean.includes(` ${strip(title)} `);
@@ -204,7 +204,7 @@ export function quickReply(input: string, lang: Lang, now: LocalNow): Reply {
 
   if (has(text, "rokok", "smoking", "merokok", "vape")) {
     return {
-      text: id ? `Informasi area merokok belum tersedia di sumber publik. ${contact}` : `There is no public information about a smoking area. ${contact}`,
+      text: id ? `Informasi area merokok belum tersedia di sini. ${contact}` : `There is no information about a smoking area here. ${contact}`,
     };
   }
 

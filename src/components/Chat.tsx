@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { quickReply } from "@/lib/chat/quick";
 import type { Reply } from "@/lib/chat/quick";
+import { localAnswer } from "@/lib/chat/reply";
+import type { Answer } from "@/lib/chat/reply";
+import { prefillBooking } from "@/lib/prefill";
 import { localNow } from "@/lib/time";
 import { useLang } from "./LangProvider";
 
-type Message = { role: "user" | "assistant"; text: string; section?: Reply["section"] };
+type Message = Answer & { role: "user" | "assistant" };
 
 const sectionNames: Record<NonNullable<Reply["section"]>, { id: string; en: string }> = {
   harga: { id: "Lihat harga", en: "See prices" },
@@ -20,8 +22,8 @@ const sectionNames: Record<NonNullable<Reply["section"]>, { id: string; en: stri
 
 const starters = [
   { id: "Harga main berapa?", en: "How much is it to play?" },
-  { id: "Bagaimana cara booking?", en: "How do I book?" },
-  { id: "Ada promo apa?", en: "Any promos?" },
+  { id: "PS5 malam ini jam 9, 5 jam", en: "PS5 tonight at 9pm, 5 hours" },
+  { id: "Budget 50 ribu dapat berapa jam?", en: "How long can I play with a budget of 50k?" },
   { id: "Ada GTA VI?", en: "Do you have GTA VI?" },
 ];
 
@@ -68,12 +70,11 @@ export function Chat() {
         body: JSON.stringify({ lang, turns: turns.map((turn) => ({ role: turn.role, text: turn.text })) }),
       });
       if (!response.ok) throw new Error(String(response.status));
-      const data = (await response.json()) as { text: string; section?: Reply["section"] };
-      answer = { role: "assistant", text: data.text, section: data.section };
+      const data = (await response.json()) as Answer;
+      answer = { role: "assistant", text: data.text, section: data.section, card: data.card };
     } catch {
-      // Server tidak terjangkau: jawaban kata kunci dihitung langsung di browser.
-      const local = quickReply(text, lang, localNow());
-      answer = { role: "assistant", text: local.text, section: local.section };
+      // Server tidak terjangkau: jawabannya dihitung langsung di browser.
+      answer = { role: "assistant", ...localAnswer(turns, lang, localNow()) };
     }
     setMessages([...turns, answer]);
     setBusy(false);
@@ -110,7 +111,27 @@ export function Chat() {
                 {message.text.split("\n").map((line, lineIndex) => (
                   <p key={lineIndex}>{line}</p>
                 ))}
-                {message.section ? (
+                {message.card ? (
+                  <div className="plan-card">
+                    <b>{message.card.title}</b>
+                    {message.card.total ? <strong>{message.card.total}</strong> : null}
+                    <ul>
+                      {message.card.lines.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                    <a
+                      href="#booking"
+                      className="btn btn-sm"
+                      onClick={() => {
+                        prefillBooking(message.card!.plan);
+                        setOpen(false);
+                      }}
+                    >
+                      {id ? "Isi ke formulir booking" : "Fill in the booking form"}
+                    </a>
+                  </div>
+                ) : message.section ? (
                   <a href={`#${message.section}`} onClick={() => setOpen(false)}>
                     {sectionNames[message.section][lang]} →
                   </a>

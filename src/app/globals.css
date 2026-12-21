@@ -2333,6 +2333,37 @@ input[type="range"] {
   font-weight: 700;
 }
 
+.plan-card {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--edge));
+  background: #070b16;
+}
+
+.plan-card b,
+.plan-card strong {
+  font-family: var(--font-display), sans-serif;
+}
+
+.plan-card strong {
+  color: var(--accent);
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.plan-card ul {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.bubble .plan-card .btn {
+  display: inline-flex;
+  margin-top: 6px;
+  color: var(--accent-ink);
+}
+
 .bubble-wait {
   color: var(--muted);
   letter-spacing: 4px;
@@ -2368,7 +2399,14 @@ input[type="range"] {
 
 .chat-panel form input {
   flex: 1;
+  min-width: 0;
   height: 46px;
+  padding: 0 12px;
+  border: 1px solid var(--edge);
+  border-radius: 0;
+  background: #070b16;
+  color: inherit;
+  font: inherit;
 }
 
 .chat-panel form button {
