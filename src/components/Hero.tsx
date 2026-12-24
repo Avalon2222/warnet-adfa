@@ -20,7 +20,7 @@ export function Hero() {
   ];
 
   return (
-    <section className="hero" id="top">
+    <section className="hero">
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <p className="status" aria-live="polite">
