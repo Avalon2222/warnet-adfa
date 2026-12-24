@@ -45,7 +45,7 @@ export const site = {
   /** Angka contoh untuk memperlihatkan tampilan rating. */
   rating: { value: 4.7, count: 128 },
 
-  studio: { name: "ADFA STONES", url: "https://adfa-stones.vercel.app/?ref=warnet-adfa" },
+  studio: { name: "ADFA STONES", url: "https://adfastones.com/?ref=warnet-adfa" },
 } as const;
 
 export const fullAddress = `${site.address.street}, ${site.address.area}, ${site.address.city}, ${site.address.province} ${site.address.postal}`;

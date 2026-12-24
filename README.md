@@ -2,7 +2,7 @@
 
 **Play whenever. The lights never go out.** Demo website untuk gaming hall dan cafe 24 jam: harga, kalkulator paket, promo yang mengikuti tanggal, menu cafe, dan booking lewat WhatsApp dalam satu halaman.
 
-> **Proyek konsep** rancangan [ADFA STONES](https://adfa-stones.vercel.app/?ref=warnet-adfa). Warnet ADFA adalah nama contoh. Alamat, kontak, harga, menu, dan promo di dalamnya adalah data contoh untuk memperlihatkan cara kerja situsnya.
+> **Proyek konsep** rancangan [ADFA STONES](https://adfastones.com/?ref=warnet-adfa). Warnet ADFA adalah nama contoh. Alamat, kontak, harga, menu, dan promo di dalamnya adalah data contoh untuk memperlihatkan cara kerja situsnya.
 
 ![Beranda](docs/screenshots/beranda.png)
 
