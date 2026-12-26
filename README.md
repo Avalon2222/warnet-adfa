@@ -110,4 +110,4 @@ Under the hood there is a package calculator that finds the cheapest mix of 1, 3
 
 ## Lisensi
 
-[MIT](LICENSE)
+Hak cipta dilindungi, bukan open source. Lihat [LICENSE](LICENSE).
